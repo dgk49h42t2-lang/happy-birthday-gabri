@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>Birthday Flight</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Baloo 2', cursive;
+background:#8fd3ff;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* SCREENS */
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+top:0;
+left:0;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+opacity:0;
+transform:translateX(40px);
+transition:all .6s ease;
+
+pointer-events:none;
+}
+
+.screen.active{
+opacity:1;
+transform:translateX(0);
+pointer-events:auto;
+}
+
+/* BUTTON */
+
+button{
+background:#f6b93b;
+border:none;
+padding:14px 28px;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* INPUT */
+
+input{
+padding:14px;
+font-size:18px;
+border-radius:10px;
+border:3px solid #1e3a8a;
+background:white;
+color:#333;
+width:220px;
+text-align:center;
+}
+
+/* CARD */
+
+.card{
+background:white;
+color:#333;
+padding:40px;
+border-radius:20px;
+width:320px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* UK SCREEN */
+
+#rebus{
+background:
+linear-gradient(rgba(0,36,125,0.85),rgba(0,36,125,0.85)),
+url("https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg");
+background-size:cover;
+}
+
+/* LONDON */
+
+#london{
+background:#6c7a89;
+}
+
+/* MADRID */
+
+#madrid{
+background:linear-gradient(#ff9966,#ff5e62);
+}
+
+/* BOARDING PASS */
+
+.ticket{
+background:white;
+color:#333;
+padding:30px;
+border-radius:20px;
+width:320px;
+margin-top:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+position:relative;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin:6px 0;
+}
+
+/* STAMP */
+
+#stamp{
+position:absolute;
+
+top:-80px;
+right:-70px;
+
+width:260px;
+
+transform:rotate(18deg);
+
+opacity:0;
+
+mix-blend-mode:multiply;
+
+pointer-events:none;
+}
+
+/* RAIN */
+
+.rain{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.drop{
+position:absolute;
+width:2px;
+height:20px;
+background:rgba(255,255,255,0.7);
+animation:rainFall .7s linear infinite;
+}
+
+@keyframes rainFall{
+0%{transform:translateY(-20px)}
+100%{transform:translateY(100vh)}
+}
+
+/* NO BUTTON */
+
+.no{
+background:#444;
+color:white;
+}
+
+/* BALLOONS */
+
+.balloons{
+position:absolute;
+bottom:-120px;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.balloon{
+width:40px;
+height:55px;
+border-radius:50%;
+position:absolute;
+bottom:-120px;
+animation:floatUp 10s infinite ease-in;
+}
+
+.balloon:after{
+content:"";
+position:absolute;
+width:2px;
+height:40px;
+background:#555;
+left:50%;
+top:55px;
+}
+
+.purple{background:#a855f7;}
+.green{background:#22c55e;}
+.yellow{background:#facc15;}
+.pink{background:#ec4899;}
+
+.balloon:nth-child(1){ left:10%; animation-duration:5s;}
+.balloon:nth-child(2){ left:25%; animation-duration:6s;}
+.balloon:nth-child(3){ left:40%; animation-duration:4s;}
+.balloon:nth-child(4){ left:60%; animation-duration:5s;}
+.balloon:nth-child(5){ left:75%; animation-duration:6s;}
+.balloon:nth-child(6){ left:90%; animation-duration:4.5s;}
+
+.balloon30{
+position:absolute;
+bottom:-120px;
+left:50%;
+font-size:50px;
+font-weight:bold;
+color:silver;
+animation:floatUp 11s infinite ease-in;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(0) translateX(0);
+}
+
+50%{
+transform:translateY(-60vh) translateX(20px);
+}
+
+100%{
+transform:translateY(-120vh) translateX(-20px);
+}
+
+}
+
+.finalText{
+
+margin-top:40px;
+
+font-size:26px;
+
+font-weight:bold;
+
+opacity:0;
+
+animation:fadeInText 2s forwards;
+
+animation-delay:2s;
+
+}
+
+@keyframes fadeInText{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.sign{
+
+display:inline-block;
+
+background:#f6b93b;
+color:#333;
+
+font-size:20px;
+font-weight:bold;
+
+padding:14px 30px;
+
+margin-top:30px;
+
+cursor:pointer;
+
+clip-path:polygon(
+0% 0%,
+85% 0%,
+100% 50%,
+85% 100%,
+0% 100%
+);
+
+transition:transform .2s;
+
+}
+
+.sign:hover{
+transform:scale(1.05);
+}
+
+/* HOVER */
+
+.sign:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="start" class="screen active">
+
+<h2>Final call for passenger</h2>
+<h1>Gabriele, age 30</h1>
+
+<p>
+Destination pending…<br>
+Birthday present boarding now 🎁
+</p>
+
+<div class="sign" onclick="show('rebus')">
+NEXT STOP
+</div>
+
+<div class="balloons">
+
+<div class="balloon purple"></div>
+<div class="balloon green"></div>
+<div class="balloon yellow"></div>
+<div class="balloon pink"></div>
+
+<div class="balloon purple"></div>
+<div class="balloon green"></div>
+
+</div>
+
+</div>
+
+<!-- REBUS -->
+
+<div id="rebus" class="screen">
+
+<div class="card">
+
+<h2>👩🏻 + 🧔🏻‍♂️ + ✈️ = ?</h2>
+
+<p>A very British city 🇬🇧</p>
+
+<input id="answer">
+
+<br><br>
+
+<button onclick="check()">
+Submit
+</button>
+
+</div>
+
+</div>
+
+<!-- LONDON -->
+
+<div id="london" class="screen">
+
+<h2>Welcome to London 🇬🇧</h2>
+
+<p>
+☔ It's raining.<br>
+Again.
+</p>
+
+<p>Maybe we should find better weather?</p>
+
+<button onclick="goMadrid()">YES</button>
+
+<button class="no" id="no">
+NO
+</button>
+
+</div>
+
+<!-- MADRID -->
+
+<div id="madrid" class="screen">
+
+<div class="ticket">
+
+<h3>BOARDING PASS</h3>
+
+<div class="row"><span>Passenger</span><span>Gabriele</span></div>
+<div class="row"><span>Route</span><span>KRK → MAD</span></div>
+<div class="row"><span>Seat</span><span>24F</span></div>
+<div class="row"><span>Gate</span><span>HOT 30</span></div>
+<div class="row"><span>Group</span><span>Priority</span></div>
+<div class="row"><span>Flight</span><span>29 Apr • 5:35 PM</span></div>
+
+<img id="stamp" src="stamp.png">
+
+</div>
+
+<p class="finalText">
+Pack your bags…<br>
+Madrid is waiting 🇪🇸
+</p>
+
+</div>
+
+<!-- SOUNDS -->
+
+<audio id="rainSound" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=rain-ambient-110393.mp3">
+</audio>
+
+<audio id="fanfare">
+<source src="success.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="flamenco" loop>
+<source src="flamenco.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+/* STOP RAIN */
+
+let rain=document.querySelector(".rain")
+
+if(rain){
+rain.remove()
+}
+
+let sound=document.getElementById("rainSound")
+sound.pause()
+sound.currentTime=0
+
+}
+
+function check(){
+
+let v=document.getElementById("answer").value.toLowerCase()
+
+if(v==="london"){
+show("london")
+startRain()
+}
+
+}
+
+function startRain(){
+
+let rain=document.createElement("div")
+rain.className="rain"
+
+for(let i=0;i<120;i++){
+
+let drop=document.createElement("div")
+drop.className="drop"
+
+drop.style.left=Math.random()*100+"%"
+drop.style.animationDelay=Math.random()+"s"
+
+rain.appendChild(drop)
+
+}
+
+document.body.appendChild(rain)
+
+document.getElementById("rainSound").play()
+
+}
+
+function goMadrid(){
+
+show("madrid")
+
+let fanfare = document.getElementById("fanfare")
+let flamenco = document.getElementById("flamenco")
+flamenco.volume = 0.15
+
+fanfare.play()
+
+fanfare.onended = function(){
+
+flamenco.volume = 0.3
+flamenco.play()
+
+}
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0.6}
+})
+
+setTimeout(()=>{
+
+let stamp=document.getElementById("stamp")
+
+stamp.style.opacity=1
+stamp.style.transform="scale(1) rotate(-15deg)"
+stamp.style.transition="all .4s ease"
+
+},800)
+
+}
+
+/* ESCAPING NO */
+
+let no=document.getElementById("no")
+
+no.addEventListener("mouseover",()=>{
+
+no.style.transform=
+`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`
+
+})
+
+</script>
+
+</body>
+</html>
